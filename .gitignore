@@ -1,0 +1,10 @@
+*.ipa
+*.p12
+*.p8
+*.mobileprovision
+*.zip
+*.xcuserstate
+xcuserdata/
+DerivedData/
+output/
+.DS_Store

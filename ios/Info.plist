@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+<key>CFBundleName</key><string>MewaStock</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleShortVersionString</key><string>1.2.1</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>UILaunchScreen</key><dict/>
+<key>NSFaceIDUsageDescription</key><string>Unlock your MewaStock shop using Face ID.</string>
+<key>NSPhotoLibraryUsageDescription</key><string>Choose a picture for a shop product.</string>
+<key>NSCameraUsageDescription</key><string>Take a photo of a shop product.</string>
+<key>GIDClientID</key><string>$(GOOGLE_IOS_CLIENT_ID)</string>
+<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>$(GOOGLE_URL_SCHEME)</string></array></dict></array>
+</dict></plist>

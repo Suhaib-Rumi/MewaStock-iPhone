@@ -1,0 +1,35 @@
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const { ledger, stats, sampleShop, day, newShop } = require('../app/stock.js')
+
+test('The demo totals reconcile with its transaction history', () => {
+  const {products, rows}=ledger(sampleShop())
+  assert.equal(products.reduce((n,p)=>n+p.stock,0),100)
+  assert.equal(stats(rows).spent,479000)
+  assert.equal(stats(rows).profit,97400)
+  assert.equal(stats(rows).revenue,438800)
+  const today=stats(rows.filter(e=>e.date===day()))
+  assert.equal(today.revenue,7200)
+  assert.equal(today.profit,1600)
+})
+
+test('Weighted cost, fractional losses, backdating and archived records',()=>{
+  const shop=newShop({})
+  shop.products.push({id:1,cost:100})
+  function record(kind,qty,price,date=day()){
+    shop.entries.push({id:1,kind,qty,price,date})
+  }
+  record('buy',3,100,day(-3))
+  record('sell',2,150,day(-2))
+  record('buy',1,200,day(-1))
+  record('adjust',0.25,0)
+  const {products,rows}=ledger(shop)
+  assert.equal(products[0].average,150)
+  assert.equal(products[0].stock,1.75)
+  assert.equal(stats(rows).profit,100)
+  shop.products[0].deleted=day()
+  assert.equal(ledger(shop).products.length,0)
+  assert.equal(stats(ledger(shop).rows).profit,100)
+  record('sell',1.5,200,day(-3))
+  assert.throws(()=>ledger(shop), /Not enough stock/)
+})

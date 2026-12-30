@@ -1,0 +1,28 @@
+name: Build MewaStock for iPhone
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/**', 'ios/**', '.github/workflows/ios.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and check the unsigned device app
+        run: |
+          bash ios/build-ipa.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MewaStock-needs-signing
+          path: output/MewaStock.ipa
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
