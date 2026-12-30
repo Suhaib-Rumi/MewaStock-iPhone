@@ -1320,8 +1320,70 @@ details .field {
 }
 .google-slot {min-height: 40px; display: grid; justify-items: center; width: 100%; min-width:0; grid-template-columns: minmax(0,1fr)}
 .connect-google {display:grid; grid-template-columns:minmax(0,1fr); gap:12px; padding-block:16px; font-weight:550}
-.login .install-link {align-self:center; padding:10px; font-size:14px; min-height:44px}
-dialog .app-url {overflow-wrap:anywhere;user-select:all}
+.install-panel {
+  border: 1px solid #cde2d2;
+  border-radius: 16px;
+  background: #eff7ef;
+  color: #174d35;
+  margin: 0 0 5px;
+  min-width: 0;
+}
+.install-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  min-height: 48px;
+  width: 100%;
+  border-radius: 15px;
+  font-size: 14px;
+  text-align: start;
+}
+.install-link span { flex: 1 }
+.install-link[aria-expanded=true] svg:last-child { transform: rotate(180deg) }
+.install-link:has(svg:only-of-type) { background: #174d35; color: white }
+#install-guide {
+  border-top: 1px solid #cde2d2;
+  padding: 0 14px 12px;
+  font-size: 13px;
+}
+#install-guide p { margin: 10px 0 0 }
+.ios-steps { padding: 0; margin: 0; list-style: none }
+.ios-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #d7e8db;
+}
+.ios-steps li > b {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  background: #174d35;
+  border-radius: 50%;
+  color: white;
+  flex: none;
+}
+.ios-steps li > div { flex: 1; min-width: 0 }
+.ios-steps strong { font-size: 14px; color: #152d22 }
+.ios-steps small { display: block; font-size: 12px; color: #445e4d; margin-top: 3px }
+.ios-symbol {
+  display: grid;
+  place-items: center;
+  color: #065cca;
+  background: white;
+  border: 1px solid #d5e2db;
+  border-radius: 10px;
+  min-width: 39px;
+  min-height: 39px;
+  padding: 5px;
+  font-weight: 650;
+}
+.ios-symbol svg { width: 24px; height: 24px }
+#install-guide summary { cursor: pointer; font-weight: 650; padding: 12px 0 3px }
+.app-url {overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 dialog p {margin-bottom:14px}
 @media (max-width: 760px) {
   .login .cover {
