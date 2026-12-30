@@ -13,7 +13,7 @@ xcodebuild -project ios/MewaStock.xcodeproj -scheme MewaStock \
 product="$work/DerivedData/Build/Products/Release-iphoneos/MewaStock.app"
 plist="$product/Info.plist"
 plutil -lint "$plist"
-lipo -verify_arch arm64 "$product/MewaStock"
+lipo "$product/MewaStock" -verify_arch arm64
 test -s "$product/app/index.html"
 diff -qr app "$product/app"
 test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" = pk.mewastock.shop
