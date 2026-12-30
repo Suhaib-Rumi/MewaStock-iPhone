@@ -19,8 +19,7 @@ function storage(data) {
 async function commit(data) {
   if (!data.profile.demo) await storage(data);
   shop = data;
-  canUnlock = !!shop.biometric && nativeAuth;
-  hasGoogle = !!shop.googleId && googleReady;
+  rememberAccess(shop);
 }
 async function digest(password, salt = crypto.randomUUID()) {
   let bytes = (s) => new TextEncoder().encode(s);
@@ -119,7 +118,7 @@ function auth() {
         "demo",
         icon("store") + t("Explore demo shop"),
         "btn plain demo-link",
-      );
+      ) + installLink();
   } else if (screen === "register") {
     title = "Set up your shop";
     sub = "Use at least 8 characters.";

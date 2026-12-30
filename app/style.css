@@ -1318,6 +1318,11 @@ details .field {
 .linkrow.access {
   justify-content: flex-start;
 }
+.google-slot {min-height: 40px; display: grid; justify-items: center; width: 100%; min-width:0; grid-template-columns: minmax(0,1fr)}
+.connect-google {display:grid; grid-template-columns:minmax(0,1fr); gap:12px; padding-block:16px; font-weight:550}
+.login .install-link {align-self:center; padding:10px; font-size:14px; min-height:44px}
+dialog .app-url {overflow-wrap:anywhere;user-select:all}
+dialog p {margin-bottom:14px}
 @media (max-width: 760px) {
   .login .cover {
     height: clamp(165px, 24vh, 230px);

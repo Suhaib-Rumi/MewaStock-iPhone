@@ -1,6 +1,9 @@
 {
   "name": "MewaStock",
   "short_name": "MewaStock",
+  "id": "./",
+  "description": "Picture-based inventory, purchases, sales and PDF reports for dry fruit shops.",
+  "categories": ["business", "productivity"],
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

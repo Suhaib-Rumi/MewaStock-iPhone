@@ -1,4 +1,5 @@
-const version = "mewastock-1.2";
+const prefix = "mewastock-" + self.registration.scope + "-";
+const version = prefix + "2.0.0";
 const files = [
   "access.js",
   "account.js",
@@ -16,6 +17,10 @@ const files = [
   "style.css",
   "transactions.js",
   "ui.js",
+  "install.js",
+  "web-auth.js",
+  "assets/icon192.png",
+  "assets/icon512.png",
   "assets/0.webp",
   "assets/1.webp",
   "assets/10.webp",
@@ -34,8 +39,14 @@ const files = [
   "assets/poppins.woff2",
 ];
 self.addEventListener("install", (event) =>
-  event.waitUntil(caches.open(version).then((cache) => cache.addAll(files))),
+  event.waitUntil(caches.open(version).then((cache) =>
+    cache.addAll(files.map(file => new Request(new URL(file, self.registration.scope), {cache:"reload"}))))),
 );
+self.addEventListener("activate", event => event.waitUntil((async () => {
+  for (const name of await caches.keys())
+    if (name.startsWith(prefix) && name !== version) await caches.delete(name);
+  await self.clients.claim();
+})()));
 self.addEventListener("fetch", (event) => {
   if (
     event.request.method === "GET" &&

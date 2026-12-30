@@ -3,6 +3,18 @@ let lang = localStorage.language || "en";
 const translations = new Map();
 const words = `Har Dana, Hisaab Mein.|ہر دانہ، حساب میں۔|هره دانه په حساب کې.
 Required|یہ خانہ ضروری ہے|دا ځای ډک کړئ
+Install MewaStock|میوا اسٹاک انسٹال کریں|میوا سټاک په موبایل کې واچوئ
+Share MewaStock|میوا اسٹاک کا لنک بھیجیں|د میوا سټاک لینک ولېږئ
+Close|بند کریں|بند کړئ
+On iPhone, open in Safari. Tap Share, then Add to Home Screen.|آئی فون پر سفاری میں کھولیں۔ شیئر دبائیں، پھر ہوم اسکرین میں شامل کریں۔|په آی فون کې یې په سفاري کې خلاص کړئ. Share ووهئ، بیا Add to Home Screen ووهئ.
+On Android, open the Chrome menu and tap Install app or Add to Home screen.|اینڈرائیڈ پر کروم کے مینو میں ایپ انسٹال کریں یا ہوم اسکرین میں شامل کریں۔|په انډرایډ کې د کروم مینو خلاص کړئ. Install app یا Add to Home screen ووهئ.
+Open the installed app before setting up your shop. Stock stays on this device.|دکان بنانے سے پہلے انسٹال کی ہوئی ایپ کھولیں۔ ریکارڈ اسی فون پر رہتا ہے۔|لومړی اپ له کور پاڼې خلاص کړئ، بیا دوکان جوړ کړئ. حساب په همدې موبایل کې پاتې کېږي.
+Unlock with passkey|فیس آئی ڈی یا فنگر پرنٹ سے کھولیں|په مخ یا ګوته یې خلاص کړئ
+Set up Face ID or fingerprint|فیس آئی ڈی یا فنگر پرنٹ لگائیں|په مخ یا ګوته ننوتل چالان کړئ
+Turn off passkey|پاس کی سے لاگ ان بند کریں|په مخ یا ګوته ننوتل بند کړئ
+Passkey unavailable or cancelled. Use your password.|تصدیق نہیں ہوئی۔ پاس ورڈ استعمال کریں۔|تایید ونه شو. پاسورډ وکاروئ.
+Connect to the internet for Google sign-in|گوگل کے لیے انٹرنیٹ سے جڑیں|د ګوګل لپاره انټرنېټ چالان کړئ
+Open online to finish offline setup|آف لائن استعمال کے لیے انٹرنیٹ کے ساتھ دوبارہ کھولیں|د انټرنېټ پرته کارولو لپاره لومړی انټرنېټ چالان کړئ او اپ بیا خلاص کړئ
 Enter a valid email address|درست ای میل درج کریں|سم ایمیل ولیکئ
 Enter a valid phone number|درست فون نمبر درج کریں|د موبایل سمه شمېره ولیکئ
 Wrong password|پاس ورڈ غلط ہے|پاسورډ سم نه دی

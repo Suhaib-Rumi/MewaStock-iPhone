@@ -18,7 +18,7 @@ function settings() {
             check("Dark theme", "dark", localStorage.theme === "dark") +
             next("notifications") +
             next("prefs") +
-            next("help"),
+            next("help") + (webAuth ? btn("share-app", t("Share MewaStock") + icon("chevron-right"), "linkrow") : ""),
         ) +
         btn("logout", icon("log-out") + t("Log out"), "btn danger") +
         `<p class="center">${t(p.demo ? "Demo changes reset on logout." : "Shop data stays on this device. Uninstalling deletes it.")}</p>`

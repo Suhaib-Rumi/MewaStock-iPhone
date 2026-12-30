@@ -89,6 +89,7 @@ function render() {
     .querySelectorAll(".eye")
     .forEach((el) => (el.ariaLabel = t("Show or hide password")));
   window.scrollTo(0, 0);
+  webAuth?.mountGoogle();
 }
 function content() {
   switch (screen) {

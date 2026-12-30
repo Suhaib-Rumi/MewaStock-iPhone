@@ -1,6 +1,16 @@
 <p align="center"><img src="app/assets/logo.webp" alt="MewaStock" width="280"></p>
 
-# MewaStock for iPhone
+# MewaStock for iPhone and the web
+
+**[Open or install MewaStock](https://suhaib-rumi.github.io/MewaStock-iPhone/)**
+
+On iPhone, open the link in Safari, tap **Share → Add to Home Screen → Add**, then open the new icon before setting up your shop. On Android, use **Install MewaStock** or the Chrome menu. Stay online for the first launch so the app can cache its files.
+
+Choose **Sign in with Google** to start registration, or link your existing shop from the profile using the same Google email. Google requires internet access. Under your profile, choose **Set up Face ID or fingerprint** to create a passkey. Your phone chooses the verification method, which can include a PIN. Turning the option off removes the shop's link to the passkey. Manage saved passkeys separately in your device settings.
+
+This is a local inventory project. Shop records stay in browser storage on the current device. Clearing website data or deleting the app may erase records. Google and passkeys do not back up inventory. The web app checks credentials locally and does not encrypt the database. Use sample records for demonstrations and keep independent copies of important information.
+
+The main branch contains the source. The gh-pages branch publishes only the contents of app/. Never publish signing keys or client secrets. Run `node tests/web.cjs` with Playwright Core and Chrome to test a virtual passkey. Add `--live` to check the hosted Google account chooser and offline launch.
 
 An offline inventory app for dry-fruit shops. Shopkeepers can choose products by picture and record purchases and sales in English, Urdu or Pashto. The interface supports right-to-left reading.
 

@@ -1,6 +1,12 @@
 // All sign-in methods open the same local shop. Email alone never grants access.
 const nativeAuth = typeof window.DeviceLogin?.authenticate === "function";
-const googleReady = nativeAuth && window.DeviceLogin.googleReady();
+const googleReady = nativeAuth ? window.DeviceLogin.googleReady() : webAuth?.googleEnabled;
+let localPasskey;
+function rememberAccess(owner) {
+  localPasskey = webAuth?.passkeys && owner?.passkey;
+  canUnlock = !!(localPasskey || (owner?.biometric && nativeAuth));
+  hasGoogle = !!owner?.googleId && googleReady;
+}
 let canUnlock = false,
   hasGoogle = false,
   googleSetup = null,
@@ -11,8 +17,7 @@ async function refreshAccess() {
     delete owner.reset;
     await storage(owner);
   }
-  canUnlock = !!owner?.biometric && nativeAuth;
-  hasGoogle = !!owner?.googleId && googleReady;
+  rememberAccess(owner);
 }
 function checkField(input) {
   const value = input.value.trim(),
@@ -83,18 +88,22 @@ app.addEventListener("input", (e) => {
   }
 });
 function googleButton() {
-  return btn(
+  if (!googleReady) return "";
+  const button = btn(
     "google",
     `<b class="google-g">G</b>${t("Sign in with Google")}`,
     "btn outline google",
   );
+  return webAuth ? '<div class="google-slot">' + button + '</div>' : button;
 }
 function unlockButton() {
-  return btn("unlock", icon("fingerprint") + t("Biometric login"), "btn");
+  return btn("unlock", icon("fingerprint") + t(webAuth ? "Unlock with passkey" : "Biometric login"), "btn");
 }
 function signInSettings() {
   return (
-    (nativeAuth
+    (webAuth?.passkeys
+      ? btn("biometric", icon("fingerprint") + t(shop.passkey ? "Turn off passkey" : "Set up Face ID or fingerprint"), "linkrow access")
+      : nativeAuth
       ? btn(
           "biometric",
           icon("fingerprint") +
@@ -106,7 +115,9 @@ function signInSettings() {
           "linkrow access",
         )
       : "") +
-    (googleReady
+    (webAuth && googleReady && !shop.googleId
+      ? '<div class="connect-google"><span>' + t("Connect Google") + '</span>' + googleButton() + '</div>'
+      : googleReady
       ? btn(
           "google",
           `<b class="google-g">G</b>` +
@@ -151,7 +162,7 @@ window.deviceReply = (id, data) => {
   request.finish(data);
   request = null;
 };
-async function access(action) {
+async function access(action, credential) {
   if (action === "google" && !googleReady) {
     toast("Google sign-in needs setup");
     return;
@@ -159,13 +170,22 @@ async function access(action) {
   if (shop?.profile.demo || working) return;
   working = true;
   try {
-    const owner = shop || (await storage());
     const settings = !!shop;
     const forgotten = screen === "forgot";
+    if (webAuth && action === "unlock") {
+      valid(localPasskey && canUnlock && !settings);
+      await webAuth.unlock(localPasskey);
+    }
+    const owner = settings ? structuredClone(shop) : await storage();
     if (action === "google" && settings && shop.googleId) {
-      delete shop.googleId;
+      delete owner.googleId;
     } else if (action === "google") {
-      const result = await deviceRequest("google");
+      if (webAuth && !credential) {
+        webAuth.mountGoogle();
+        toast("Connect to the internet for Google sign-in");
+        return;
+      }
+      const result = webAuth ? await webAuth.identity(credential) : await deviceRequest("google");
       if (!result.sub || !result.email) throw Error("Try again");
       if (!owner) {
         googleSetup = { sub: result.sub, email: result.email };
@@ -184,7 +204,10 @@ async function access(action) {
           "Connect Google in Settings first",
         );
     } else if (action === "biometric" && settings) {
-      if (owner.biometric) {
+      if (webAuth) {
+        if (owner.passkey) delete owner.passkey;
+        else owner.passkey = await webAuth.enroll(owner.profile);
+      } else if (owner.biometric) {
         delete owner.biometric;
         window.DeviceLogin.clearBiometric();
       } else {
@@ -192,6 +215,9 @@ async function access(action) {
         valid(result.token, "Check your phone’s biometric settings");
         owner.biometric = await digest(result.token);
       }
+    } else if (webAuth) {
+      valid(action === "unlock" && owner?.passkey?.id === localPasskey.id &&
+        owner.passkey.key === localPasskey.key);
     } else {
       valid(owner?.biometric && canUnlock);
       const result = await deviceRequest("unlock");
@@ -214,7 +240,8 @@ async function access(action) {
       }
     }
   } catch (error) {
-    toast(translations.has(error.message) ? error.message : "Try again");
+    toast(webAuth && action !== "google" ? "Passkey unavailable or cancelled. Use your password." :
+      translations.has(error.message) ? error.message : "Try again");
   } finally {
     working = false;
   }
