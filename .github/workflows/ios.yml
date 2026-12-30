@@ -1,6 +1,14 @@
 name: Build MewaStock for iPhone
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Choose a Mac for the iPhone build
+        type: choice
+        default: macos-26-intel
+        options:
+          - macos-26-intel
+          - macos-latest
   push:
     branches: [main]
     paths: ['app/**', 'ios/**', 'tests/stock.test.cjs', '.github/workflows/ios.yml']
@@ -8,9 +16,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   iphone:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
