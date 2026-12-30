@@ -1,5 +1,5 @@
 const prefix = "mewastock-" + self.registration.scope + "-";
-const version = prefix + "2.0.0";
+const version = prefix + "2.0.1";
 const files = [
   "access.js",
   "account.js",
@@ -40,7 +40,8 @@ const files = [
 ];
 self.addEventListener("install", (event) =>
   event.waitUntil(caches.open(version).then((cache) =>
-    cache.addAll(files.map(file => new Request(new URL(file, self.registration.scope), {cache:"reload"}))))),
+    cache.addAll(files.map(file => new Request(new URL(file, self.registration.scope), {cache:"reload"}))))
+    .then(() => self.skipWaiting())),
 );
 self.addEventListener("activate", event => event.waitUntil((async () => {
   for (const name of await caches.keys())

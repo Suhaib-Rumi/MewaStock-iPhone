@@ -1,4 +1,7 @@
 const icons = {
+  "ios-share": '<path d="M8 9H4v12h16V9h-4M12 15V2m-5 5 5-5 5 5"/>',
+  "ios-add": '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/>',
+  "install": '<path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>',
   "user-round":
     '<circle cx="12" cy="8" r="5" />\n  <path d="M20 21a8 8 0 0 0-16 0" />',
   "lock-keyhole":

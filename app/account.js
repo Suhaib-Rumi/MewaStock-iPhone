@@ -118,7 +118,7 @@ function auth() {
         "demo",
         icon("store") + t("Explore demo shop"),
         "btn plain demo-link",
-      ) + installLink();
+      );
   } else if (screen === "register") {
     title = "Set up your shop";
     sub = "Use at least 8 characters.";
@@ -132,5 +132,5 @@ function auth() {
     sub = "";
     body = passwordHelp();
   }
-  return `<main class="auth ${screen}"><div class="cover">${logo}<div class="slogan">${lang === "en" ? "Har Dana,<br> <em>Hisaab Mein.</em>" : t("Har Dana, Hisaab Mein.")}</div></div><div class="authBody">${language()}<form novalidate><h1>${t(title)}</h1><p>${t(sub)}</p>${body}</form></div></main>`;
+  return `<main class="auth ${screen}"><div class="cover">${logo}<div class="slogan">${lang === "en" ? "Har Dana,<br> <em>Hisaab Mein.</em>" : t("Har Dana, Hisaab Mein.")}</div></div><div class="authBody">${language()}<form novalidate>${screen === "login" ? installLink() : ""}<h1>${t(title)}</h1><p>${t(sub)}</p>${body}</form></div></main>`;
 }

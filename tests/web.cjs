@@ -47,9 +47,7 @@ const live = process.argv.includes("--live");
     const res = await page.goto(url,{waitUntil:"domcontentloaded"});
     assert.equal(res.status(),200);
     await page.waitForSelector(".login");
-    await click("install-app");
-    await page.waitForSelector("dialog[open]");
-    await click("close");
+    await page.waitForSelector(".install-link");
     if(live){
       await page.waitForSelector(".google-slot iframe",{timeout:30000});
       const child = page.frames().find(f=>f.url().startsWith("https://accounts.google.com/gsi/button"));

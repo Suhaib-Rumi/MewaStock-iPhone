@@ -4,7 +4,7 @@
 
 **[Open or install MewaStock](https://suhaib-rumi.github.io/MewaStock-iPhone/)**
 
-On iPhone, open the link in Safari, tap **Share → Add to Home Screen → Add**, then open the new icon before setting up your shop. On Android, use **Install MewaStock** or the Chrome menu. Stay online for the first launch so the app can cache its files.
+On iPhone, open the link in Safari. Tap **Share → Add to Home Screen → Add** in Safari itself. If needed, tap **•••** to find Share. Keep **Open as Web App** on if shown. The green **How to add to Home Screen** panel illustrates each step. If Add to Home Screen is missing, use **Edit Actions** at the bottom of the Share menu. On Android, use **Install MewaStock** or the Chrome menu. Open the new icon while online before setting up your shop.
 
 Choose **Sign in with Google** to start registration, or link your existing shop from the profile using the same Google email. Google requires internet access. Under your profile, choose **Set up Face ID or fingerprint** to create a passkey. Your phone chooses the verification method, which can include a PIN. Turning the option off removes the shop's link to the passkey. Manage saved passkeys separately in your device settings.
 

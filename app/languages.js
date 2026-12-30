@@ -6,7 +6,19 @@ Required|یہ خانہ ضروری ہے|دا ځای ډک کړئ
 Install MewaStock|میوا اسٹاک انسٹال کریں|میوا سټاک په موبایل کې واچوئ
 Share MewaStock|میوا اسٹاک کا لنک بھیجیں|د میوا سټاک لینک ولېږئ
 Close|بند کریں|بند کړئ
-On iPhone, open in Safari. Tap Share, then Add to Home Screen.|آئی فون پر سفاری میں کھولیں۔ شیئر دبائیں، پھر ہوم اسکرین میں شامل کریں۔|په آی فون کې یې په سفاري کې خلاص کړئ. Share ووهئ، بیا Add to Home Screen ووهئ.
+How to add to Home Screen|ہوم اسکرین پر کیسے لگائیں؟|د موبایل پر پرده یې څنګه کېږدم؟
+How to install MewaStock|میوا اسٹاک کیسے انسٹال کریں؟|میوا سټاک څنګه ولګوم؟
+Tap Share in Safari|سفاری میں شیئر دبائیں|په سفاري کې Share ووهئ
+If it is hidden, tap ••• first.|اگر نظر نہ آئے تو پہلے ••• دبائیں۔|که نه ښکاري، لومړی ••• ووهئ.
+Add to Home Screen|ہوم اسکرین میں شامل کریں|پر پرده یې کېږدئ
+Scroll down the Share menu and tap this option.|شیئر میں نیچے جا کر Add to Home Screen دبائیں۔|په Share کې لاندې لاړ شئ او Add to Home Screen ووهئ.
+Tap Add|Add دبائیں|Add ووهئ
+Add|شامل کریں|زیات کړئ
+Leave Open as Web App on if shown.|اگر Open as Web App نظر آئے تو اسے آن رہنے دیں۔|که Open as Web App ښکاري، چالان یې پرېږدئ.
+Open MewaStock from your Home Screen before setting up your shop.|دکان بنانے سے پہلے ہوم اسکرین سے میوا اسٹاک کھولیں۔|لومړی د موبایل له پردې میوا سټاک خلاص کړئ، بیا دوکان جوړ کړئ.
+Can't see Add to Home Screen?|Add to Home Screen نظر نہیں آ رہا؟|Add to Home Screen نه ښکاري؟
+Open the link in Safari. In Share, scroll to Edit Actions and enable Add to Home Screen.|لنک سفاری میں کھولیں۔ شیئر میں نیچے جا کر Edit Actions دبائیں اور Add to Home Screen کو شامل کریں۔|لینک په سفاري کې خلاص کړئ. په Share کې لاندې Edit Actions ووهئ او Add to Home Screen چالان کړئ.
+Open this link on your phone to install it. On a computer, check the browser menu for Install app.|انسٹال کرنے کے لیے لنک فون پر کھولیں۔ کمپیوٹر پر براؤزر کے مینو میں Install app دیکھیں۔|لینک په موبایل کې خلاص کړئ. په کمپیوټر کې د براوزر په مینو کې Install app وګورئ.
 On Android, open the Chrome menu and tap Install app or Add to Home screen.|اینڈرائیڈ پر کروم کے مینو میں ایپ انسٹال کریں یا ہوم اسکرین میں شامل کریں۔|په انډرایډ کې د کروم مینو خلاص کړئ. Install app یا Add to Home screen ووهئ.
 Open the installed app before setting up your shop. Stock stays on this device.|دکان بنانے سے پہلے انسٹال کی ہوئی ایپ کھولیں۔ ریکارڈ اسی فون پر رہتا ہے۔|لومړی اپ له کور پاڼې خلاص کړئ، بیا دوکان جوړ کړئ. حساب په همدې موبایل کې پاتې کېږي.
 Unlock with passkey|فیس آئی ڈی یا فنگر پرنٹ سے کھولیں|په مخ یا ګوته یې خلاص کړئ
